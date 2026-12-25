@@ -1,5 +1,5 @@
 import React, { StrictMode } from 'react';
-import ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client';
 import App from './App';
 import 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.css'
@@ -13,13 +13,12 @@ axios.interceptors.request.use((config) => {
     return config
 })
 
-ReactDOM.render(
+ReactDOM.createRoot(document.getElementById('root')).render(
     <StrictMode>
         <RecoilRoot>
             <App />
         </RecoilRoot>
-    </StrictMode>,
-    document.getElementById('root')
+    </StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function
